@@ -50,7 +50,8 @@ jobs:
           THROTTLE: "true"
           SHUFFLE: "true"
           MAX_RETRIES: "3"
-        run: uv run python src/main.py -s --headless --verify --proker_presensi
+        run: uv run python src/main.py -s --headless --verify
+        # run: uv run python src/main.py -s --headless --verify --proker_presensi
 
       - name: Upload reports
         if: always()
