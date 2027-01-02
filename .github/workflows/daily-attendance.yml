@@ -2,15 +2,15 @@ name: Daily KKN Attendance
 
 on:
   schedule:
-    # 06:00 WIB = 23:00 UTC previous day
-    - cron: "0 23 * * *"
-    # 10:00 WIB = 03:00 UTC
-    - cron: "0 3 * * *"
-    # 23:00 WIB = 16:05 UTC
-    - cron: "5 16 * * *"
-    # 14:00 WIB = 07:00 UTC 
-    - cron: "0 7 * * *"
-    
+    # ~06:17 WIB = 23:17 UTC previous day
+    - cron: "17 23 * * *"
+    # ~09:42 WIB = 02:42 UTC
+    - cron: "42 2 * * *"
+    # ~14:11 WIB = 07:11 UTC
+    - cron: "11 7 * * *"
+    # ~23:28 WIB = 16:28 UTC
+    - cron: "28 16 * * *"
+
   workflow_dispatch:
 
 jobs:
@@ -36,7 +36,17 @@ jobs:
         run: |
           printf '%s' "${{ vars.LOCATIONS_YAML }}" > locations.yaml
 
-      - name: Run daily attendance + proker presensi
+      - name: Randomize run delay
+        shell: bash
+        run: |
+          # Sleep between 0 and 1800 seconds (0–30 min) on scheduled runs
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            DELAY=$((RANDOM % 1801))
+            echo "Sleeping ${DELAY}s before attendance..."
+            sleep "$DELAY"
+          fi
+
+      - name: Run daily attendance
         env:
           SIMASTER_USERNAME: ${{ secrets.SIMASTER_USERNAME }}
           SIMASTER_PASSWORD: ${{ secrets.SIMASTER_PASSWORD }}
@@ -70,4 +80,3 @@ jobs:
           path: logs/
           retention-days: 7
           if-no-files-found: warn
-
