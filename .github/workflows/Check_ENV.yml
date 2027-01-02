@@ -17,8 +17,8 @@ jobs:
         env:
           SIMASTER_USERNAME: ${{ secrets.SIMASTER_USERNAME }}
           SIMASTER_PASSWORD: ${{ secrets.SIMASTER_PASSWORD }}
-        run: uv run python src/main.py -s --headless --verify 
-        # run: uv run python src/main.py -s --headless --verify --proker_presensi
+        # run: uv run python src/main.py -s --headless --verify 
+        run: uv run python src/main.py -s --headless --verify --proker_presensi
 
       - uses: actions/upload-artifact@v4
         if: always()
